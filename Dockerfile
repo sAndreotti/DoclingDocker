@@ -3,14 +3,15 @@ FROM python:3.10-slim
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    OMP_NUM_THREADS=4
+    OMP_NUM_THREADS=4 \
+    DEBIAN_FRONTEND=noninteractive
 
 # Install system dependencies
 # libgl1-mesa-glx and libglib2.0-0 are often needed for cv2/image processing
 # poppler-utils for PDF processing
 # tesseract-ocr for OCR capabilities
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
     poppler-utils \
     tesseract-ocr \
