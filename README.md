@@ -10,6 +10,18 @@ A simple microservice wrapping the [Docling](https://github.com/DS4SD/docling) l
 
 ## API Endpoints
 
+### `GET /health`
+
+Checks if the service is running.
+
+**Response:**
+```json
+{
+  "status": "ok",
+  "service": "docling-service"
+}
+```
+
 ### `POST /convert`
 
 Accepts a file upload and returns the converted Markdown.

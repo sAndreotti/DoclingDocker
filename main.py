@@ -12,6 +12,13 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Docling Service", description="API for Docling conversion", version="1.0.0")
 
+@app.get("/health")
+async def health_check():
+    """
+    Health check endpoint to verify service is running and reachable.
+    """
+    return {"status": "ok", "service": "docling-service"}
+
 @app.post("/convert")
 async def convert_document(file: UploadFile = File(...)):
     """
