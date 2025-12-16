@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  docling:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docling
+    restart: unless-stopped
+    environment:
+      - OMP_NUM_THREADS=4
+    networks:
+      - n8n_ai
+    # Optional: Map port if you want to access it from host directly
+    # ports:
+    #   - "8000:8000"
+
+networks:
+  n8n_ai:
+    external: true
